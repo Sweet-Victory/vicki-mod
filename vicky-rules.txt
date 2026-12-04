@@ -1,0 +1,13 @@
+# The Vicky Mod, alpha: data rules. They change a few bytes of the game's outfit data as it is
+# read into memory. Nothing on disk changes. One rule a line:
+#   replace <archive> <offset or *> hex:<bytes as they are> hex:<bytes they become>
+# Both rules work on Vicki's own outfit file (packs.rpf, the piece at 0x3c74010) and switch
+# pieces of an outfit off by giving their place in the outfit's list to a piece the outfit has
+# anyway (72c83830, the lash colour).
+#
+# 1. Look 14, her plain skin: made from her last look by switching off its clothes (the mesh
+#    shrug, the pendant, the shoes and one more garment) and her lipstick layer.
+replace packs.rpf * hex:ef8c4a61901ce24446b58159901ce2445663154d901ce244c591ac49901ce2449c472a2297fbbb9dfca45848000000000dcfd62a901ce244cfbda111901ce244411887b9901ce2440eee4dce901ce244a85cebb6901ce244eaabf3c4901ce2443038c872901ce2446642dc4d901ce244cd1f4554901ce244 hex:ef8c4a61901ce2443038c872901ce2445663154d901ce244c591ac49901ce2449c472a2297fbbb9dfca45848000000000dcfd62a901ce2443038c872901ce2443038c872901ce2440eee4dce901ce244a85cebb6901ce244eaabf3c4901ce2443038c872901ce2443038c872901ce2443038c872901ce244
+# 2. Her lipstick layer (4ddc4266) off on the other looks that carry it (2, 6, 11, 12, 13):
+#    on the player it draws broken, with a pale patch on the upper lip.
+replace packs.rpf 3c74010 hex:6642dc4d901ce244 hex:3038c872901ce244
