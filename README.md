@@ -1,9 +1,17 @@
-# The Vicky Mod — Alpha 3
+# The Vicky Mod — Alpha 3.1
 
 Written 2026-12-04.
 
 **Works with:** Darner **v2026.12.03.02** only, and the Xbox version of the game, 1.0.2.1.
 This version of the mod does not work with any other Darner version.
+
+![Vicky in a story scene, in one of her own outfits](images/vicky-apartment.jpg)
+
+## What changed in alpha 3.1
+
+**Alpha 3.1 is a fix for alpha 3.** If you have alpha 3, replace `darner-vicky.exe` with the one from this zip.
+
+- **Fixed: New Game never loading.** Choosing New Game from the pause menu inside a loaded save could cycle loading screens forever. The mod leaves out an outfit request that exactly repeats the last one, which is what stops the flicker after explosions; it had no time limit, so it also left out the request the game makes for a new game minutes later. Now only repeats that come within a second of each other are left out. Thanks to grassfinn for the report, the log and the testing.
 
 ## What changed in alpha 3
 
@@ -53,6 +61,17 @@ contains no game files.
   Saves made while playing as Vicky do remember her; see "Removing the mod".
 - **The saves are copied to a backup folder at every start.**
 
+## Screenshots
+
+All taken in the alpha, in the game's own story scenes and gameplay.
+
+| | |
+|---|---|
+| ![The prison scene, from behind: her buns, choker and back tattoos](images/vicky-prison-window.jpg) | ![Gameplay in the prison cell](images/vicky-prison-cell.jpg) |
+| The prison scene | Gameplay in the same scene |
+| ![A cutscene on the beach at sunset](images/vicky-beach-sunset.jpg) | ![A close-up in a car at night](images/vicky-car-night.jpg) |
+| A cutscene on the beach | A close-up at night |
+
 ## The wardrobe switch (experimental)
 
 F1, ADVANCED tab, **VICKI WARDROBE**, right under VICKI LOOK. It applies while you play.
@@ -81,7 +100,7 @@ What to expect:
 
 ## Install
 
-1. Download `VickyMod-alpha3.zip` from the Releases page and unzip it.
+1. Download `VickyMod-alpha3.1.zip` from the Releases page and unzip it.
 2. Copy these four files into the folder of **your own copy** of the game, next to the
    game's exe (`game_scarlett_master.exe`; a copy named `gta 6.exe` is found too):
    - `darner-vicky.exe`
@@ -155,7 +174,7 @@ the game.
 - **Why there is no nonstop flicker.** In some situations the game asks for the very same
   appearance again and again, many times a second. Each repeat used to rebuild her, and a
   low-detail stand-in showed each time. The mod leaves out a request that exactly repeats
-  the one just made. Alpha 1 went further and also left out different requests that would
+  the one just made, and since alpha 3.1 only when it comes within a second of it. Alpha 1 went further and also left out different requests that would
   end in the look she already wears; that could leave the game waiting on a loading
   screen, so alpha 2 took it out again.
 - **The plain skin (look 14).** None of Vicky's own looks is her body with nothing on, so
