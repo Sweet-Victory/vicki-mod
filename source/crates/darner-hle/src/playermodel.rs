@@ -1638,16 +1638,25 @@ unsafe extern "C" fn wears_outfit_entered(regs: *mut Regs) {
 
 /// The call of the dress routine in the title's wrapper `0x1419e4e60`.
 const WRAPPER_DRESS_SITE: usize = 0x019e_4ec8;
-/// The last request by that call that was replaced: the ped, the look's 12 bytes, `r8b`, `r9d`.
-static WEARS_LAST: std::sync::Mutex<Option<(u64, [u8; 12], u8, u32)>> = std::sync::Mutex::new(None);
+/// The last request by that call that was replaced (the ped, the look's 12 bytes, `r8b`,
+/// `r9d`), and when it or its last repeat came.
+static WEARS_LAST: std::sync::Mutex<Option<((u64, [u8; 12], u8, u32), std::time::Instant)>> = std::sync::Mutex::new(None);
 static WEARS_SKIPPED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// A repeat is left out only while the requests come in a run: this close together.
+const WEARS_RUN: std::time::Duration = std::time::Duration::from_millis(1000);
 
 /// Before that call: leaves the call out when it repeats the last replaced request for the
-/// same ped. Seen 2026-12-02: after a grenade the title asked for look id 0xb991af9e (filed
-/// under 0x44e21c90, kind 1) on Lucia some 14 times a second without end; each was answered
-/// with the other look, the ped rebuilt each time (it flickered to its distant version).
-/// She wears the other look already, so the repeat is answered "done" (`al` = 1, which the
-/// wrapper reads as success).
+/// same ped within [`WEARS_RUN`] of it. Seen 2026-12-02: after a grenade the title asked for
+/// look id 0xb991af9e (filed under 0x44e21c90, kind 1) on Lucia some 14 times a second
+/// without end; each was answered with the other look, the ped rebuilt each time (it
+/// flickered to its distant version). She wears the other look already, so the repeat is
+/// answered "done" (`al` = 1, which the wrapper reads as success).
+///
+/// Only in a run, since 2026-12-04: a player's log showed one request replaced six seconds
+/// into a session, its repeat left out, and nothing more for nine minutes; then "new game"
+/// from the pause menu never loaded. Without a limit, the same request minutes later, which
+/// is one the title means and waits for, was answered "done" too and never made (and only
+/// the first and every thousandth were written, so the log did not show it).
 unsafe extern "C" fn wears_dress_called(regs: *mut Regs) {
     // SAFETY: `callhook`'s saved registers.
     let regs = unsafe { &mut *regs };
@@ -1663,18 +1672,26 @@ unsafe extern "C" fn wears_dress_called(regs: *mut Regs) {
         return;
     }
     let asked = (regs.rcx, look, regs.r8 as u8, regs.r9 as u32);
+    let now = std::time::Instant::now();
     let Ok(mut last) = WEARS_LAST.lock() else {
         return;
     };
-    if *last == Some(asked) {
-        regs.rax = 1;
-        let n = WEARS_SKIPPED.fetch_add(1, Relaxed) + 1;
-        if n == 1 || n.is_multiple_of(1000) {
-            say(format_args!("Lucia wears: a repeat of the last request for the same ped was left out (look id {:#010x}; {n} left out so far)", u32::from_le_bytes([look[0], look[1], look[2], look[3]])));
+    let id = u32::from_le_bytes([look[0], look[1], look[2], look[3]]);
+    match last.as_ref() {
+        Some((before, at)) if *before == asked && now.duration_since(*at) < WEARS_RUN => {
+            regs.rax = 1;
+            let n = WEARS_SKIPPED.fetch_add(1, Relaxed) + 1;
+            if n == 1 || n.is_multiple_of(1000) {
+                say(format_args!("Lucia wears: a repeat of the last request for the same ped was left out (look id {id:#010x}; {n} left out so far)"));
+            }
         }
-    } else {
-        *last = Some(asked);
+        Some((before, at)) if *before == asked => {
+            say(format_args!("Lucia wears: the last request for the same ped again after {} ms: made, not left out (look id {id:#010x})", now.duration_since(*at).as_millis()));
+        }
+        _ => {}
     }
+    // The time of a repeat counts too, so that a run that goes on stays a run.
+    *last = Some((asked, now));
 }
 
 /// At the entry of the routine that builds a ped dressed: `ecx` the model number, `rdx` the appearance.

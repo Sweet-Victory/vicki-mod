@@ -1,5 +1,5 @@
 @echo off
-rem The Vicky Mod, alpha 3: hands a save back to Lucia before you remove the mod.
+rem The Vicky Mod, alpha 3.1: hands a save back to Lucia before you remove the mod.
 rem A save made while playing as Vicky keeps her head and body as the player's outfit; without the
 rem mod the game cannot get those for Lucia, and she is drawn with no head or body.
 rem This starts the game in restore mode: nothing is dressed as Vicky, and Lucia gets her own
