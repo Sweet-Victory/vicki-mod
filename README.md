@@ -1,15 +1,22 @@
-# The Vicky Mod — Alpha 3.1
+# The Vicky Mod — Alpha 3.2
 
-Written 2026-12-04.
+Written 2026-12-05.
 
-**Works with:** Darner **v2026.12.03.02** only, and the Xbox version of the game, 1.0.2.1.
+**Works with:** Darner **v2026.12.04.01** only, and the Xbox version of the game, 1.0.2.1.
 This version of the mod does not work with any other Darner version.
 
 ![Vicky in a story scene, in one of her own outfits](images/vicky-apartment.jpg)
 
+## What changed in alpha 3.2
+
+**Alpha 3.2 is alpha 3.1 on the newest Darner, v2026.12.04.01.** The mod itself is unchanged. Replace `darner-vicky.exe` and `Play-Vicky.cmd` with the ones from this zip (the other files are the same). Your saves and F1 settings carry over.
+
+- **Everything new in Darner v2026.12.04.01:** an F1 ASPECT RATIO row (16:9, 16:10, 21:9, 32:9, 4:3), DualSense adaptive triggers, haptics and light bar, a new F1 SCREEN EFFECTS page (vignette, lens flare, depth of field and more), the F1 menu with the mouse, and fixes for ray-tracing "device hung" crashes.
+- **The shader cache is rebuilt** by this Darner version: expect stutter during the first runs, or use PRELOAD SHADERS in F1 first.
+- VICKI LOOK, VICKI WARDROBE and VICKY MOD are still on the ADVANCED tab.
 ## What changed in alpha 3.1
 
-**Alpha 3.1 is a fix for alpha 3.** If you have alpha 3, replace `darner-vicky.exe` with the one from this zip.
+**Alpha 3.1 was a fix for alpha 3** (included in alpha 3.2).
 
 - **Fixed: New Game never loading.** Choosing New Game from the pause menu inside a loaded save could cycle loading screens forever. The mod leaves out an outfit request that exactly repeats the last one, which is what stops the flicker after explosions; it had no time limit, so it also left out the request the game makes for a new game minutes later. Now only repeats that come within a second of each other are left out. Thanks to grassfinn for the report, the log and the testing.
 
@@ -41,7 +48,7 @@ The Vicky Mod lets you play the whole game as Vicky (the game's files spell her 
 her own face, freckles, tattoos, hair and her own outfits. You switch between her outfits at
 any time from the F1 menu.
 
-It is built into **Darner v2026.12.03.02**, the open-source program that runs the Xbox
+It is built into **Darner v2026.12.04.01**, the open-source program that runs the Xbox
 version of the game (1.0.2.1) on a PC. It is not a file you drop next to the game, and it
 contains no game files.
 
@@ -100,7 +107,7 @@ What to expect:
 
 ## Install
 
-1. Download `VickyMod-alpha3.1.zip` from the Releases page and unzip it.
+1. Download `VickyMod-alpha3.2.zip` from the Releases page and unzip it.
 2. Copy these four files into the folder of **your own copy** of the game, next to the
    game's exe (`game_scarlett_master.exe`; a copy named `gta 6.exe` is found too):
    - `darner-vicky.exe`
@@ -285,7 +292,7 @@ will build on it. In the order we expect to do them:
 
 - Your own copy of the game, Xbox version 1.0.2.1. **The mod includes no game files and
   never will.**
-- A PC that runs the game through Darner v2026.12.03.02.
+- A PC that runs the game through Darner v2026.12.04.01.
 - **This exact Darner version.** The mod is source code built into Darner. It is not an
   add-on, and it will not work with a different Darner program placed beside it.
 
@@ -304,17 +311,17 @@ patch for a finished program.
   no way to add it to one afterwards: there is no plug-in file, no injector and no binary
   patch.
 - **Why the version is fixed.** The changes are written against the source of Darner
-  v2026.12.03.02 and rely on its internals. They also rely on fixed addresses of routines
+  v2026.12.04.01 and rely on its internals. They also rely on fixed addresses of routines
   inside the game's own program, version 1.0.2.1. A different Darner version or a different
   game version needs the changes to be carried over and rebuilt.
 - **How you get it.** Either use the ready-made build we provide, which is Darner
-  v2026.12.03.02 compiled with the mod in it, or build it yourself: take the Darner
-  v2026.12.03.02 source, add the mod's source files, and run
+  v2026.12.04.01 compiled with the mod in it, or build it yourself: take the Darner
+  v2026.12.04.01 source, add the mod's source files, and run
   `cargo build --release --locked -p darner`.
 
 ## What is in the download
 
-- `darner-vicky.exe`: a ready-made build of Darner v2026.12.03.02 with the mod in it, so
+- `darner-vicky.exe`: a ready-made build of Darner v2026.12.04.01 with the mod in it, so
   nothing has to be compiled.
 - `Play-Vicky.cmd`: the start script. It switches the mod on and starts the game.
 - `Restore-Lucia.cmd`: starts the game with VICKY MOD already off, for a save that shows

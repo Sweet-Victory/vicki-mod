@@ -1,5 +1,5 @@
 @echo off
-rem The Vicky Mod, alpha 3.1. For Darner v2026.12.03.02 and the game's Xbox version 1.0.2.1.
+rem The Vicky Mod, alpha 3.2. For Darner v2026.12.04.01 and the game's Xbox version 1.0.2.1.
 rem Put this file, Restore-Lucia.cmd, darner-vicky.exe and vicky-rules.txt into the folder of your
 rem own copy of the game, next to game_scarlett_master.exe, and double-click this file.
 rem It starts the game through darner-vicky.exe with the mod switched on. Nothing in the game's
@@ -13,7 +13,7 @@ if not defined GAME goto nogame
 if not exist "%HERE%darner-vicky.exe" goto nofiles
 if not exist "%HERE%vicky-rules.txt" goto nofiles
 set "MODE="
-set "WHAT=The Vicky Mod, alpha 3.1, Darner v2026.12.03.02. Outfits: F1, ADVANCED, VICKI LOOK."
+set "WHAT=The Vicky Mod, alpha 3.2, Darner v2026.12.04.01. Outfits: F1, ADVANCED, VICKI LOOK."
 if /i "%~1"=="restore" set "MODE=--set DARNER_PLAYER_RESTORE=1"
 if /i "%~1"=="restore" set "WHAT=The Vicky Mod, RESTORE mode: Lucia gets her own look back. Load your save, SAVE the game, then quit."
 echo %WHAT%
