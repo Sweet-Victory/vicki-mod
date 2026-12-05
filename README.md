@@ -2,7 +2,7 @@
 
 Play the whole game as **Vicky** (the game's files spell her name "Vicki") in place of Lucia: her own face, freckles, tattoos, hair and outfits, with Lucia's moves, phone, missions and cutscenes unchanged.
 
-Alpha 4.0 is the first version of the mod as **one file you drop in**. It is not a custom Darner build any more: it works with the **official Darner** (tested with v2026.12.04.01) and with **CNL** (larp).
+Alpha 4.0 is the first version of the mod as **one file you drop in**. It is not a custom Darner build any more: it works with the **official Darner** (tested with v2026.12.04.01) and with **CNF** (larp).
 
 ![Vicky in a story scene, in one of her own outfits](images/vicky-apartment.jpg)
 
