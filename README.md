@@ -1,12 +1,20 @@
-# The Vicky Mod — Alpha 4.0
+# The Vicki Mod — Alpha 5.0
 
-Play the whole game as **Vicky** (the game's files spell her name "Vicki") in place of Lucia: her own face, freckles, tattoos, hair and outfits, with Lucia's moves, phone, missions and cutscenes unchanged.
+Play the whole game as **Vicki** in place of Lucia: her own face, freckles, tattoos, hair and outfits, with Lucia's moves, voice, phone, missions and cutscenes unchanged. Jason stays himself.
 
-Alpha 4.0 is the first version of the mod as **one file you drop in**. It is not a custom Darner build any more: it works with the **official Darner** (tested with v2026.12.04.01) and with **CNF** (larp).
+Nothing to set up: she is simply Lucia.
 
-![Vicky in a story scene, in one of her own outfits](images/vicky-apartment.jpg)
+![Vicki in a story scene, in one of her own outfits](images/vicky-apartment.jpg)
 
 **Works with:** the Xbox version of the game, **1.0.2.1** only. No game files are included; you need your own copy.
+
+## New in alpha 5.0
+
+- **The game's wardrobe and shops work on Vicki.** In story scenes she wears Lucia's outfits on her own look, and what you pick is kept in your saves.
+- **All of her own outfits**, picked in F5.
+- **Swap places:** in story scenes the real Vicki is shown as Lucia, so nobody appears twice.
+- **A new F5 menu**, just for Vicki.
+- **Fixed:** no invisible Vicki or floating clothes after a load, and gear like the stash bag and parachute no longer takes her outfit off.
 
 ## Screenshots
 
@@ -19,54 +27,63 @@ All taken in the alpha, in the game's own story scenes and gameplay.
 | ![A cutscene on the beach at sunset](images/vicky-beach-sunset.jpg) | ![A close-up in a car at night](images/vicky-car-night.jpg) |
 | A cutscene on the beach | A close-up at night |
 
-
 ## Install
 
-Download `VickyMod-alpha4.0.zip` from the Releases page and unzip it.
+Download `VickiMod-alpha5.0.zip` from the Releases page and unzip it.
 
-**Darner (official `darner.exe`):**
-1. Open `%LOCALAPPDATA%\darner` (paste that into the Explorer address bar). Make a folder `mods` in it if there is none.
-   (If you start Darner with your own `DARNER_HOME`, the `mods` folder goes in that folder instead.)
-2. Copy `for-Darner\vicky-swap.dll` into `mods`.
-3. Start Darner as usual.
+**CNF (larp):** copy `for-CNF\winmm.dll` into CNF's `bin` folder, next to `larp.exe`. Start CNF as usual (`series-x.cmd` or `series-s.cmd`).
 
-**CNL (larp):**
-1. Copy `for-CNL\winmm.dll` into CNL's `bin` folder, next to `larp.exe`.
-2. Start CNL as usual (`series-x.cmd` or `series-s.cmd`).
+**Darner (official `darner.exe`):** open `%LOCALAPPDATA%\darner` (paste that into the Explorer address bar), make a folder `mods` in it if there is none, and copy `for-Darner\vicki-mod.dll` into `mods`.
 
-Both files are the same mod; for CNL it has to be named `winmm.dll`.
+Both files are the same mod; for CNF it has to be named `winmm.dll`.
 
-Do **not** use it together with the old Vicky Mod build (`darner-vicky.exe` / `Play-Vicky.cmd`), or together with Menyoo's "Wear Appearance Mode": both change her look in the same places.
+**Updating from alpha 4.x:** replace the old file. Your old `vicky-swap.ini` is not read any more; the new settings file is `vicki-mod.ini`.
 
-## In the game: F5
+Do **not** use it together with other mods that change Lucia's look: they change it in the same places.
 
-**F5** opens the mod's menu (Xbox controller: **RB + D-pad Right**). Up/Down choose a row, Left/Right (or Enter / A) change it, F5 closes it.
+## How to use it
 
-- **Vicky mod**: ON (Vicky) or OFF (Lucia as the game has her), switched at once.
-- **Look**: Vicky's outfits 0 to 14.
-- **Wardrobe**: OFF (always the look above), AUTO, or ON (the game's wardrobe, barber, makeup and shops on her).
+1. **Start the game and load your save.** Vicki is there at once.
+2. **Save the game, then load that save once.** The game's wardrobe only fully works on her after one load.
+3. **Dress her**, one of two ways:
+   - **Wardrobe On** (F5): use the in-game wardrobe and shops as usual.
+   - **Outfit** (F5): one of Vicki's own outfits. Wardrobe then switches itself off.
+4. **To keep an outfit, save it at the in-game wardrobe**, then save the game. A hat or glasses put on from the quick menu is dropped by the game itself when you quit.
 
-Your choices are kept in `vicky-swap.ini` next to the mod file and apply again at the next start. While the menu is open the game does not see those keys.
+## The F5 menu
+
+**F5** opens it (Xbox controller: **RB + D-pad Right**). Up/Down choose a row, Left/Right change it, F5 closes it.
+
+- **Outfit:** Vicki's own outfits. Picking one keeps it.
+- **Wardrobe:** On, the game's wardrobe and shops dress her; Off, she stays in the outfit above.
+- **Swap places:** On, the real Vicki is shown as Lucia in story scenes.
+- **Mod:** On, or Off (Lucia as the game has her).
+
+Your choices are kept in `vicki-mod.ini` next to the mod file.
+
+## Good to know
+
+- **Continue loads the autosave.** A manual save made just before quitting is not what Continue opens; pick it under Load Game.
+- She is on Lucia's body, so she is Lucia's height.
+- Change outfits in free roam, not in the middle of a mission or a cutscene.
 
 ## Removing the mod
 
-A save made as Vicky keeps her body as the player's outfit. Before removing the mod: open the menu, set **Vicky mod** to OFF, **save the game**, quit. Then delete the mod file.
+A save made as Vicki keeps her look as the player's outfit. Before removing the mod: open F5, set **Mod** to Off, save the game, load that save once, save again, quit. Then delete the mod file.
 
 ## Known issues
 
-- **Look 14 is her normal look 14.** The plain skin of the old build is not in this version; it is coming back as its own **look 15**.
-- **Her own lipstick draws broken** on looks 2, 6, 11, 12 and 13 (the old build switched that layer off; this version does not yet). Wardrobe AUTO with the game's own makeup avoids it.
-- On CNL, a **PlayStation controller's** D-pad still reaches the game while the menu is open (CNL reads those pads its own way). Xbox pads and the keyboard are fine.
+- On CNF, a **PlayStation controller's** D-pad still reaches the game while the menu is open. Xbox pads and the keyboard are fine.
 - In **exclusive fullscreen** the menu may not show; windowed or borderless is fine.
-- Some players saw Vicky turn invisible or back into Lucia after the game's wardrobe; still being looked into.
+- Tested on CNF; on Darner it should work the same, but it has been played less there.
 
 ## Reporting a problem
 
-Send `vicky-swap.log` (next to the mod file): it says whether the mod found the game, placed its hooks, and every time it dressed her.
+Send `vicki-mod.log` (next to the mod file): it says whether the mod found the game, placed its hooks, and every time it dressed her.
 
 ## Licence and source
 
-The mod is GPL-3.0-or-later (see `LICENSE`). It contains code ported from Darner (the hook mechanism, `callhook`, by TrustNo1 and Darner's contributors) and the Vicky Mod's own code. The complete source is in `source\`; build it with `cargo build --release` in that folder.
-## Older versions
+The mod is GPL-3.0-or-later (see `LICENSE`). The complete source is in `source\`; build it with `cargo build --release` in that folder.
 
-Alpha 3.2 and earlier were a custom Darner build (`darner-vicky.exe` with `Play-Vicky.cmd`). They stay on the Releases page; alpha 4.0 replaces them.
+- The hook mechanism is ported from Darner (`callhook`, by TrustNo1 and Darner's contributors).
+- Everything else is this mod's own code.

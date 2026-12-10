@@ -1,8 +1,8 @@
 [package]
-name = "vicky-swap"
-version = "0.4.0"
+name = "vicki-mod"
+version = "0.8.0"
 edition = "2021"
-description = "The Vicky mod as a standalone DLL (alpha 1)"
+description = "The Vicki Mod: play as Vicki in place of Lucia (standalone DLL)"
 license = "GPL-3.0-or-later"
 publish = false
 

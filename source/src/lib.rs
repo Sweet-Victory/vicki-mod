@@ -1,15 +1,15 @@
-//! The Vicky mod as a standalone DLL. Step 2: it loads into the runtime (Darner or larp/CNL),
-//! finds the game's image in memory, places the Vicky mod's hooks ("Lucia wears", `wears`),
-//! applies its two outfit-data changes in memory (`datapatch`), reads its settings from
-//! `vicky-swap.ini` (`settings`), and has a menu on F5 (`ui`, with `iat` hiding its keys from
-//! the game while it is open).
+//! The Vicki Mod, a standalone DLL: it loads into the
+//! runtime (Darner or larp/CNF), finds the game's image in memory, places its hooks ("a lead
+//! wears", `wears`), reads its settings from `vicki-mod.ini` (`settings`), and has a
+//! menu on F5 (`ui`, with `iat` hiding its keys from the game while it is open). `datapatch`
+//! (the Vicky mod's two outfit-data changes in memory) is kept but not used.
 //!
 //! Two ways in:
 //! - as `winmm.dll` beside the runtime's exe (both darner.exe and larp.exe import winmm.dll):
 //!   every winmm export is passed on to Windows' own winmm.dll (`exports`);
 //! - from Darner's `mods` folder (any name): the exports are then unused.
 //!
-//! The log is `vicky-swap.log` beside this DLL.
+//! The log is `vicki-mod.log` beside this DLL.
 
 #![allow(non_snake_case, static_mut_refs, clippy::missing_safety_doc)]
 
@@ -19,8 +19,10 @@ mod exports;
 mod hook;
 mod iat;
 mod mem;
+mod roster;
 mod settings;
 mod ui;
+mod watch;
 mod wears;
 
 use std::ffi::c_void;
@@ -43,7 +45,7 @@ use windows_sys::Win32::System::SystemServices::DLL_PROCESS_ATTACH;
 use windows_sys::Win32::System::Threading::{CreateThread, GetCurrentProcess, GetCurrentProcessId};
 
 
-const VERSION: &str = "0.4.0 (alpha 1)";
+const VERSION: &str = "The Vicki Mod alpha 5.0";
 
 /// The game this is for: game_scarlett_master.exe of the Xbox version 1.0.2.1, by its PE header.
 const GAME_MACHINE: u16 = 0x8664;
@@ -107,9 +109,13 @@ fn module_path(module: HMODULE) -> PathBuf {
     PathBuf::from(String::from_utf16_lossy(&buf[..n.min(buf.len())]))
 }
 
+/// One line at a time: the game's thread and the menu's both write.
+static LOG_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 pub(crate) fn log(line: &str) {
     let Some(path) = SELF_PATH.get() else { return };
-    let file = path.with_file_name("vicky-swap.log");
+    let file = path.with_file_name("vicki-mod.log");
+    let _held = LOG_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let mut t: SYSTEMTIME = unsafe { std::mem::zeroed() };
     unsafe { GetLocalTime(&mut t) };
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(file) {
@@ -129,8 +135,15 @@ unsafe extern "system" fn worker(_: *mut c_void) -> u32 {
     } else {
         "from a mods folder".to_string()
     };
+    // The log starts anew once it has grown past 4 MB.
+    if let Some(path) = SELF_PATH.get() {
+        let file = path.with_file_name("vicki-mod.log");
+        if std::fs::metadata(&file).is_ok_and(|m| m.len() > 4 * 1024 * 1024) {
+            let _ = std::fs::remove_file(&file);
+        }
+    }
     log(&format!(
-        "Vicky swap {VERSION} loaded {how}; host {} (pid {})",
+        "{VERSION} loaded {how}; host {} (pid {})",
         host.display(),
         GetCurrentProcessId()
     ));
@@ -161,7 +174,7 @@ unsafe extern "system" fn worker(_: *mut c_void) -> u32 {
     for _ in 0..1200 {
         steady = if wears::code_ready(game) { steady + 1 } else { 0 };
         if steady >= 12 {
-            match wears::install(game, wears::VICKI_KEY) {
+            match wears::install(game) {
                 Ok(()) => installed = true,
                 Err(e) => log(&format!("the hooks were NOT placed, the mod stays off: {e}")),
             }
@@ -188,6 +201,8 @@ unsafe extern "system" fn worker(_: *mut c_void) -> u32 {
         if let Some(line) = settings::reload() {
             log(&line);
         }
+        // Test 22: what "body: theirs" lent to a character's record goes back after a few seconds.
+        wears::body_give_back(None, true);
         std::thread::sleep(Duration::from_secs(1));
     }
 }

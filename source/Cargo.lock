@@ -3,8 +3,8 @@
 version = 4
 
 [[package]]
-name = "vicky-swap"
-version = "0.4.0"
+name = "vicki-mod"
+version = "0.8.0"
 dependencies = [
  "windows-sys",
 ]
