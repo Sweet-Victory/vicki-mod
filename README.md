@@ -8,6 +8,10 @@ Nothing to set up: she is simply Lucia.
 
 **Works with:** the Xbox version of the game, **1.0.2.1** only. No game files are included; you need your own copy.
 
+## VODKA support
+
+The download now comes with **`Install for VODKA.cmd`** and a `for-VODKA` folder: the mod works with VODKA, from its `mods` folder. The mod itself is the same alpha 5.0.
+
 ## New in alpha 5.0
 
 - **The game's wardrobe and shops work on Vicki.** In story scenes she wears Lucia's outfits on her own look, and what you pick is kept in your saves.
@@ -29,13 +33,17 @@ All taken in the alpha, in the game's own story scenes and gameplay.
 
 ## Install
 
-Download `VickiMod-alpha5.0.zip` from the Releases page and unzip it.
+Download `VickiMod-alpha5.0.zip` from the Releases page and **unzip the whole thing**.
 
 **CNF (larp):** copy `for-CNF\winmm.dll` into CNF's `bin` folder, next to `larp.exe`. Start CNF as usual (`series-x.cmd` or `series-s.cmd`).
 
 **Darner (official `darner.exe`):** open `%LOCALAPPDATA%\darner` (paste that into the Explorer address bar), make a folder `mods` in it if there is none, and copy `for-Darner\vicki-mod.dll` into `mods`.
 
-Both files are the same mod; for CNF it has to be named `winmm.dll`.
+**VODKA:** drag your VODKA folder (the one with `vodka.exe`) onto **`Install for VODKA.cmd`**, or double-click it and paste the folder's path. It puts the mod in VODKA's `mods` folder. By hand: make a folder named `mods` next to `vodka.exe` if there is none, and copy `for-VODKA\vicki-mod.dll` into it.
+
+**Started VODKA from a launcher and can't find `vodka.exe`?** Start the game, open Task Manager (Ctrl+Shift+Esc), right-click **vodka.exe** and choose **Open file location**: that is VODKA's folder. Close the game before installing.
+
+All the files are the same mod; for CNF it has to be named `winmm.dll`.
 
 **Updating from alpha 4.x:** replace the old file. Your old `vicky-swap.ini` is not read any more; the new settings file is `vicki-mod.ini`.
 
@@ -73,9 +81,9 @@ A save made as Vicki keeps her look as the player's outfit. Before removing the 
 
 ## Known issues
 
-- On CNF, a **PlayStation controller's** D-pad still reaches the game while the menu is open. Xbox pads and the keyboard are fine.
+- On CNF and VODKA, a **PlayStation controller's** D-pad may still reach the game while the menu is open. Xbox pads and the keyboard are fine.
 - In **exclusive fullscreen** the menu may not show; windowed or borderless is fine.
-- Tested on CNF; on Darner it should work the same, but it has been played less there.
+- Tested on CNF and VODKA; on Darner it should work the same, but it has been played less there.
 
 ## Reporting a problem
 
