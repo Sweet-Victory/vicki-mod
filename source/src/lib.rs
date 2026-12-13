@@ -1,4 +1,4 @@
-//! The Vicki Mod, a standalone DLL: it loads into the
+﻿//! The Vicki Mod, a standalone DLL: it loads into the
 //! runtime (Darner or larp/CNF), finds the game's image in memory, places its hooks ("a lead
 //! wears", `wears`), reads its settings from `vicki-mod.ini` (`settings`), and has a
 //! menu on F5 (`ui`, with `iat` hiding its keys from the game while it is open). `datapatch`
@@ -45,7 +45,7 @@ use windows_sys::Win32::System::SystemServices::DLL_PROCESS_ATTACH;
 use windows_sys::Win32::System::Threading::{CreateThread, GetCurrentProcess, GetCurrentProcessId};
 
 
-const VERSION: &str = "The Vicki Mod alpha 5.0";
+const VERSION: &str = "The Vicki Mod alpha 5.1";
 
 /// The game this is for: game_scarlett_master.exe of the Xbox version 1.0.2.1, by its PE header.
 const GAME_MACHINE: u16 = 0x8664;

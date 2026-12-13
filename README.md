@@ -1,4 +1,4 @@
-# The Vicki Mod — Alpha 5.0
+# The Vicki Mod — Alpha 5.1
 
 Play the whole game as **Vicki** in place of Lucia: her own face, freckles, tattoos, hair and outfits, with Lucia's moves, voice, phone, missions and cutscenes unchanged. Jason stays himself.
 
@@ -8,9 +8,11 @@ Nothing to set up: she is simply Lucia.
 
 **Works with:** the Xbox version of the game, **1.0.2.1** only. No game files are included; you need your own copy.
 
-## VODKA support
+## New in alpha 5.1
 
-The download now comes with **`Install for VODKA.cmd`** and a `for-VODKA` folder: the mod works with VODKA, from its `mods` folder. The mod itself is the same alpha 5.0.
+- **The prison outfit.** In the opening prison scene Vicki now wears the orange prison clothes, in the cutscene, the mugshot and the cell, with her own face and hair.
+- **The flashback from the prison window** (the coffee shop, then the bank) keeps Vicki's own haircut; she wears the scene's clothes.
+- Both work with **Wardrobe On** (the default). With an Outfit picked in F5 (Wardrobe Off) she keeps that outfit there instead.
 
 ## New in alpha 5.0
 
@@ -33,7 +35,7 @@ All taken in the alpha, in the game's own story scenes and gameplay.
 
 ## Install
 
-Download `VickiMod-alpha5.0.zip` from the Releases page and **unzip the whole thing**.
+Download `VickiMod-alpha5.1.zip` from the Releases page and **unzip the whole thing**.
 
 **CNF (larp):** copy `for-CNF\winmm.dll` into CNF's `bin` folder, next to `larp.exe`. Start CNF as usual (`series-x.cmd` or `series-s.cmd`).
 
@@ -44,6 +46,8 @@ Download `VickiMod-alpha5.0.zip` from the Releases page and **unzip the whole th
 **Started VODKA from a launcher and can't find `vodka.exe`?** Start the game, open Task Manager (Ctrl+Shift+Esc), right-click **vodka.exe** and choose **Open file location**: that is VODKA's folder. Close the game before installing.
 
 All the files are the same mod; for CNF it has to be named `winmm.dll`.
+
+**Updating from alpha 5.0:** replace the old file; your settings are kept.
 
 **Updating from alpha 4.x:** replace the old file. Your old `vicky-swap.ini` is not read any more; the new settings file is `vicki-mod.ini`.
 
@@ -81,6 +85,7 @@ A save made as Vicki keeps her look as the player's outfit. Before removing the 
 
 ## Known issues
 
+- Story outfits were checked through chapter 3 and in the opening prison scenes. If a story scene shows the wrong outfit or Lucia's hair on Vicki, send `vicki-mod.log` and say which scene: it shows exactly what the game asked for, so it can be added.
 - On CNF and VODKA, a **PlayStation controller's** D-pad may still reach the game while the menu is open. Xbox pads and the keyboard are fine.
 - In **exclusive fullscreen** the menu may not show; windowed or borderless is fine.
 - Tested on CNF and VODKA; on Darner it should work the same, but it has been played less there.

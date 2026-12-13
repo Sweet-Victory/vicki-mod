@@ -182,6 +182,17 @@ static RESTORE: AtomicBool = AtomicBool::new(false);
 /// game has them, so that no scene shows the same character twice (off unless the file or the
 /// menu says on).
 static PLACES: AtomicBool = AtomicBool::new(false);
+/// TEST (alpha 5.1 test 1, 2026-12-12), "story garments": with Lucia's wardrobe ON, an outfit the
+/// story puts together on Lucia's own body (the prison jumpsuit, as far as the notes go) is worn
+/// by Vicki on her own face, hair and body: Vicki's base skin plus that outfit's garments. Only an
+/// outfit with a full-body garment (a dress or a jumpsuit) is merged. Off unless the file says on;
+/// off is exactly the behaviour before. No menu row. See `wears::Lead::story_made`.
+static STORY_GARMENTS: AtomicBool = AtomicBool::new(true);
+/// TEST, with story garments: the game's own outfit's files are asked for in the next frame, and
+/// the made look is given only at a request after that. Off unless the file says on: no shipped
+/// code has ever asked for the files of an outfit the game composed (kind 3), and the one time it
+/// was done (the Darner rule of 2026-12-03) the game broke inside that request.
+static STORY_GARMENTS_FILES: AtomicBool = AtomicBool::new(false);
 /// Whether Lucia has ever played as another character with this settings file. Only then does
 /// the mod give her her own look back when she is herself again (`wears::Lead::worn`, "the way
 /// back"). Before alpha 1.3.1 that ran for everyone, also with nothing chosen yet: a report of
@@ -235,6 +246,17 @@ pub fn swap_places() -> bool {
     PLACES.load(Relaxed)
 }
 
+/// Whether story outfits on Lucia's own body are merged onto Vicki (see [`STORY_GARMENTS`]).
+pub fn story_garments() -> bool {
+    STORY_GARMENTS.load(Relaxed)
+}
+
+/// Whether the game's story outfit's files are asked for before the made look is given (see
+/// [`STORY_GARMENTS_FILES`]).
+pub fn story_garments_files() -> bool {
+    STORY_GARMENTS_FILES.load(Relaxed)
+}
+
 const HEAD: &str = "\
 ; The Vicki Mod. Read again while the game runs.
 ; F5 in the game opens the menu, where all of these are set; its changes are written here.
@@ -248,6 +270,8 @@ const HEAD: &str = "\
 ; lucia_moves, jason_moves: with body theirs, whose fighting moves the lead gets: own (the lead's), other (the other lead's) or theirs (the character's own); shows after a load.
 ; lucia_recent, jason_recent: the characters last picked, kept by the mod for the picker.
 ; lucia_was_swapped, jason_was_swapped: kept by the mod (yes once that lead has played as someone else: only then is their own look given back).
+; story_garments: on (default), with the wardrobe on, Vicki wears the prison outfit in the opening on her own face, hair and body; off, her own look there as before.
+; story_garments_files: leave off (a test switch).
 ";
 
 pub fn file() -> Option<PathBuf> {
@@ -257,7 +281,7 @@ pub fn file() -> Option<PathBuf> {
 fn text_now() -> String {
     let head: String = HEAD.lines().map(|l| format!("{l}\r\n")).collect();
     format!(
-        "{head}mod = {}\r\nlucia = {}\r\nlucia_look = {}\r\nwardrobe = {}\r\njason = {}\r\njason_look = {}\r\njason_wardrobe = {}\r\nswap_places = {}\r\nlucia_was_swapped = {}\r\njason_was_swapped = {}\r\nlucia_body = {}\r\njason_body = {}\r\nlucia_moves = {}\r\njason_moves = {}\r\nlend_extra = {}\r\nlucia_recent = {}\r\njason_recent = {}\r\n",
+        "{head}mod = {}\r\nlucia = {}\r\nlucia_look = {}\r\nwardrobe = {}\r\njason = {}\r\njason_look = {}\r\njason_wardrobe = {}\r\nswap_places = {}\r\nlucia_was_swapped = {}\r\njason_was_swapped = {}\r\nlucia_body = {}\r\njason_body = {}\r\nlucia_moves = {}\r\njason_moves = {}\r\nlend_extra = {}\r\nlucia_recent = {}\r\njason_recent = {}\r\nstory_garments = {}\r\nstory_garments_files = {}\r\n",
         if restore() { "off" } else { "on" },
         character(0).id,
         look(0),
@@ -275,12 +299,14 @@ fn text_now() -> String {
         lend_extra_text(),
         recent_text(0),
         recent_text(1),
+        if story_garments() { "on" } else { "off" },
+        if story_garments_files() { "on" } else { "off" },
     )
 }
 
 fn summary() -> String {
     format!(
-        "settings: mod {}, Lucia as {} look {}, wardrobe {:?}, Jason as {} look {}, wardrobe {:?}, swap places {}",
+        "settings: mod {}, Lucia as {} look {}, wardrobe {:?}, Jason as {} look {}, wardrobe {:?}, swap places {}, story garments {}, story garments' files {}",
         if restore() { "OFF" } else { "ON" },
         character(0).name,
         look(0),
@@ -288,7 +314,9 @@ fn summary() -> String {
         character(1).name,
         look(1),
         wardrobe(1),
-        if swap_places() { "ON" } else { "OFF" }
+        if swap_places() { "ON" } else { "OFF" },
+        if story_garments() { "ON" } else { "OFF" },
+        if story_garments_files() { "ON" } else { "OFF" }
     )
 }
 
@@ -321,6 +349,8 @@ pub fn reload() -> Option<String> {
             ),
             "jason_wardrobe" => WARDROBE[1].store(if matches!(v.as_str(), "off" | "0") { 0 } else { 1 }, Relaxed),
             "swap_places" => PLACES.store(matches!(v.as_str(), "on" | "1"), Relaxed),
+            "story_garments" => STORY_GARMENTS.store(matches!(v.as_str(), "on" | "1" | "yes"), Relaxed),
+            "story_garments_files" => STORY_GARMENTS_FILES.store(matches!(v.as_str(), "on" | "1" | "yes"), Relaxed),
             "lucia_body" => BODY[0].store(v == "theirs", Relaxed),
             "jason_body" => BODY[1].store(v == "theirs", Relaxed),
             "lend_extra" => {
